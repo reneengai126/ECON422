@@ -15,15 +15,23 @@ In addition, no study has ever done a DML - DR DD analysis on AI exposure on emp
 
 RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-learn matplotlib pyarrow)
 
+Industry specific run (After  downloading the data through running s0_download.py and crosswalk)
 ```bash
- 0. python dml_core.py                       self-test: reproduces the ECON 422 note's worked example (theta ~ 3.40)
  1. python split_by_industry.py data/wage_sample.parquet      one file per industry in data/by_industry/  (also run on emp_sample.parquet)
- 2. REAL data, pre-2023 only (placebo; fake post):
-      python industry_dr_dml.py --industry-dir data/by_industry --stem wage_sample --outcome lw  --post-start 2021 --last-year 2022
+ 2.      python industry_dr_dml.py --industry-dir data/by_industry --stem wage_sample --outcome lw  --post-start 2021 --last-year 2022
       python industry_dr_dml.py --industry-dir data/by_industry --stem emp_sample  --outcome emp --post-start 2021 --last-year 2022
     Once 2023-2024 are added: --post-start 2023 --last-year 2024.   Add --learner lasso|rf, --max-rows 150000 for speed.
+```
+
+Running the Whole Linear DiD, DR DD and DML DiD Pipeline:
+
+ ``` bash
  3.   python chang_pipeline.py --data SYNTHETIC_parallel.csv --outcome lw --post-start 2023 --truth SYNTHETIC_parallel_truth.csv  
-py drop_industries_rerun.py --wage data/wage_sample.parquet --emp data/emp_sample.parquet --also-full 
+py drop_industries_rerun.py --wage data/wage_sample.parquet --emp data/emp_sample.parquet --also-full
+```
+
+Running the AI Exposure Event Study 
+```
 4. py ai_exposure_event_study.py --acs-file "C:\Users\ngair\Downloads\acs_pums_2017_2022.csv" --exposure-file "C:\Users\ngair\Downloads\overleaf_project\code\data\raw\bls_ai_exposure.xlsx" --occp-crosswalk-2010 "C:\path\2010_crosswalk.xlsx" --occp-crosswalk-2018 "C:\path\2018_crosswalk.xlsx" --outdir results_continuous
  ```
 
