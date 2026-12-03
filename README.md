@@ -1,8 +1,8 @@
-# ECON 422 Project
+# Effect of AI Exposure on Wages and Employment: A Double/Debiased Machine Learning Difference-in-Differences (DML-DiD) Approach 
+
+ECON 422
 
 Renee Ngai
-
-A Double/Debiased Machine Learning Dierence-in-Dierences (DML-DiD) Approach 
 
 ## Introduction
 Previous research from a paper by Brynjolfsson, Chandar, and Chen that analyzed payroll records from ADP that looked at employment of 22-25 year olds in high AI exposure jobs is dropping, but experienced workers showed no gap.  A paper by Hosseini and Lichtinger analyzed resume data on 65 million workers and found that junior employment at AI adopting firms that posted roles on AI integration showed a fall of employment at 9% compared to non-adopters for junior roles. Previous research both established a drop in employment for junior roles in firms with high AI exposure but not a drop in employment in senior roles. 
