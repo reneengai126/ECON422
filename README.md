@@ -16,6 +16,8 @@ In addition, no study has ever done a DML - DR DD analysis on AI exposure on emp
 ## How to Use/Run
 
 RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-learn matplotlib pyarrow)
+
+```python
  0. python dml_core.py                       self-test: reproduces the ECON 422 note's worked example (theta ~ 3.40)
  1. python split_by_industry.py data/wage_sample.parquet      one file per industry in data/by_industry/  (also run on emp_sample.parquet)
  2. REAL data, pre-2023 only (placebo; fake post):
@@ -26,7 +28,7 @@ RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-le
       python synthetic_data.py                 -> SYNTHETIC_parallel.csv / SYNTHETIC_covid.csv (+ true effects)
       python industry_dr_dml.py --data SYNTHETIC_parallel.csv --outcome lw --post-start 2023 --truth SYNTHETIC_parallel_truth.csv --synthetic-label 1
       python honest_did_synthetic.py           -> event studies, breakdown values, es_beta/es_sigma files for R HonestDiD (about 4 min)
- 
+ ```
 
 ## Results
 
