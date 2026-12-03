@@ -11,8 +11,6 @@ Previous research have established that higher AI exposure resulted in lower emp
 
 In addition, no study has ever done a DML - DR DD analysis on AI exposure on employment and wages levels stratified across industries. This is a very robust analysis that will help solidify the robust effects of AI exposure high vs. low on a differences in differences comparison approach across multiple demographics.
 
-## Methods
-
 ## How to Use/Run
 
 RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-learn matplotlib pyarrow)
@@ -24,12 +22,10 @@ RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-le
       python industry_dr_dml.py --industry-dir data/by_industry --stem wage_sample --outcome lw  --post-start 2021 --last-year 2022
       python industry_dr_dml.py --industry-dir data/by_industry --stem emp_sample  --outcome emp --post-start 2021 --last-year 2022
     Once 2023-2024 are added: --post-start 2023 --last-year 2024.   Add --learner lasso|rf, --max-rows 150000 for speed.
- 3. SYNTHETIC demos (labelled SYNTHETIC; not findings):
-      python synthetic_data.py                 -> SYNTHETIC_parallel.csv / SYNTHETIC_covid.csv (+ true effects)
-      python industry_dr_dml.py --data SYNTHETIC_parallel.csv --outcome lw --post-start 2023 --truth SYNTHETIC_parallel_truth.csv --synthetic-label 1
-      python honest_did_synthetic.py           -> event studies, breakdown values, es_beta/es_sigma files for R HonestDiD (about 4 min)
+ 3. py drop_industries_rerun.py --wage data/wage_sample.parquet --emp data/emp_sample.parquet --also-full 
+4. py ai_exposure_event_study.py --acs-file "C:\Users\ngair\Downloads\acs_pums_2017_2022.csv" --exposure-file "C:\Users\ngair\Downloads\overleaf_project\code\data\raw\bls_ai_exposure.xlsx" --occp-crosswalk-2010 "C:\path\2010_crosswalk.xlsx" --occp-crosswalk-2018 "C:\path\2018_crosswalk.xlsx" --outdir results_continuous
  ```
 
 ## Results
 
-## Conclusion
+Results can be found in the graphs section of the repository.
