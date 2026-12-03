@@ -22,7 +22,8 @@ RUN ORDER (run from inside this folder; pip install pandas numpy scipy scikit-le
       python industry_dr_dml.py --industry-dir data/by_industry --stem wage_sample --outcome lw  --post-start 2021 --last-year 2022
       python industry_dr_dml.py --industry-dir data/by_industry --stem emp_sample  --outcome emp --post-start 2021 --last-year 2022
     Once 2023-2024 are added: --post-start 2023 --last-year 2024.   Add --learner lasso|rf, --max-rows 150000 for speed.
- 3. py drop_industries_rerun.py --wage data/wage_sample.parquet --emp data/emp_sample.parquet --also-full 
+ 3.   python chang_pipeline.py --data SYNTHETIC_parallel.csv --outcome lw --post-start 2023 --truth SYNTHETIC_parallel_truth.csv  
+py drop_industries_rerun.py --wage data/wage_sample.parquet --emp data/emp_sample.parquet --also-full 
 4. py ai_exposure_event_study.py --acs-file "C:\Users\ngair\Downloads\acs_pums_2017_2022.csv" --exposure-file "C:\Users\ngair\Downloads\overleaf_project\code\data\raw\bls_ai_exposure.xlsx" --occp-crosswalk-2010 "C:\path\2010_crosswalk.xlsx" --occp-crosswalk-2018 "C:\path\2018_crosswalk.xlsx" --outdir results_continuous
  ```
 
