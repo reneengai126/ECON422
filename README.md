@@ -1,6 +1,6 @@
 # Effect of AI Exposure on Wages and Employment: A Double/Debiased Machine Learning Difference-in-Differences (DML-DiD) Approach 
 
-ECON 422
+ECON 422 - Fall 2026
 
 Renee Ngai
 
